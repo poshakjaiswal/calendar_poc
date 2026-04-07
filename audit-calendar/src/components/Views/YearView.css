@@ -1,0 +1,211 @@
+.year-view {
+  height: 100%;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  padding: 0.5rem;
+}
+
+/* Month cards */
+.year-month-card {
+  background: white;
+  border: 1px solid #edebe9;
+  border-radius: 8px;
+  padding: 1rem;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+
+.year-month-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: #d2d0ce;
+}
+
+/* Header */
+.month-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #edebe9;
+}
+
+.month-card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #323130;
+  margin: 0;
+}
+
+.month-card-count {
+  background: #f3f2f1;
+  color: #323130;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 12px;
+}
+
+/* Status summary */
+.month-card-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f3f2f1;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-label {
+  color: #605e5c;
+}
+
+.status-indicator.status-completed .status-dot {
+  background: #107c10;
+}
+
+.status-indicator.status-in-progress .status-dot {
+  background: #0078d4;
+}
+
+.status-indicator.status-planned .status-dot {
+  background: #8a8886;
+}
+
+.status-indicator.status-delayed .status-dot {
+  background: #d13438;
+}
+
+/* Audit list */
+.month-card-audits {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+}
+
+.month-card-empty {
+  text-align: center;
+  color: #8a8886;
+  font-size: 0.875rem;
+  padding: 2rem 1rem;
+}
+
+.audit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.625rem;
+  background: #faf9f8;
+  border-left: 3px solid #8a8886;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.audit-item:hover {
+  background: #f3f2f1;
+  transform: translateX(2px);
+}
+
+.audit-item:focus {
+  outline: 2px solid #0078d4;
+  outline-offset: 2px;
+}
+
+.audit-item.status-completed {
+  border-left-color: #107c10;
+}
+
+.audit-item.status-in-progress {
+  border-left-color: #0078d4;
+}
+
+.audit-item.status-planned {
+  border-left-color: #8a8886;
+}
+
+.audit-item.status-delayed {
+  border-left-color: #d13438;
+}
+
+.audit-id {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0078d4;
+}
+
+.audit-supplier {
+  font-size: 0.75rem;
+  color: #323130;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audit-more {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #605e5c;
+  padding: 0.5rem;
+  background: #f3f2f1;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .year-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .year-view {
+    padding: 0.25rem;
+  }
+
+  .year-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+    padding: 0.25rem;
+  }
+
+  .year-month-card {
+    padding: 0.875rem;
+    min-height: 240px;
+  }
+
+  .month-card-title {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .year-grid {
+    grid-template-columns: 1fr;
+  }
+}

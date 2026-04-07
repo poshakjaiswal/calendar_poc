@@ -1,0 +1,268 @@
+.week-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Week grid */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: #edebe9;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Day column */
+.week-day-column {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  min-height: 500px;
+}
+
+.week-day-column.today {
+  background: #f8fcff;
+}
+
+/* Day header */
+.week-day-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0.5rem;
+  background: #f3f2f1;
+  border-bottom: 2px solid #edebe9;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.week-day-header.today {
+  background: #deecf9;
+  border-bottom-color: #0078d4;
+}
+
+.week-day-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #605e5c;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.25rem;
+}
+
+.week-day-header.today .week-day-name {
+  color: #0078d4;
+}
+
+.week-day-date {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #323130;
+}
+
+.week-day-header.today .week-day-date {
+  color: #0078d4;
+  background: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Day content */
+.week-day-content {
+  padding: 0.75rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.week-day-empty {
+  text-align: center;
+  color: #8a8886;
+  font-size: 0.8125rem;
+  padding: 2rem 0.5rem;
+  font-style: italic;
+}
+
+/* Audit card */
+.week-audit-card {
+  background: white;
+  border: 1px solid #edebe9;
+  border-left: 3px solid #8a8886;
+  border-radius: 4px;
+  padding: 0.625rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.week-audit-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.week-audit-card.status-completed {
+  border-left-color: #107c10;
+  background: #f6fdf6;
+}
+
+.week-audit-card.status-in-progress {
+  border-left-color: #0078d4;
+  background: #f8fcff;
+}
+
+.week-audit-card.status-planned {
+  border-left-color: #8a8886;
+  background: #fafafa;
+}
+
+.week-audit-card.status-delayed {
+  border-left-color: #d13438;
+  background: #fffafa;
+}
+
+.week-audit-time {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0078d4;
+  letter-spacing: 0.3px;
+}
+
+.week-audit-title {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.week-audit-id {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #0078d4;
+}
+
+.week-audit-supplier {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #323130;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.week-audit-sqe {
+  font-size: 0.75rem;
+  color: #605e5c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.week-audit-status {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.125rem 0.375rem;
+  border-radius: 8px;
+  align-self: flex-start;
+  margin-top: 0.125rem;
+}
+
+.week-audit-status.status-completed {
+  background: #dff6dd;
+  color: #107c10;
+}
+
+.week-audit-status.status-in-progress {
+  background: #deecf9;
+  color: #0078d4;
+}
+
+.week-audit-status.status-planned {
+  background: #f3f2f1;
+  color: #605e5c;
+}
+
+.week-audit-status.status-delayed {
+  background: #fde7e9;
+  color: #d13438;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .week-grid {
+    overflow-x: auto;
+  }
+
+  .week-day-column {
+    min-width: 140px;
+  }
+
+  .week-audit-card {
+    padding: 0.5rem 0.625rem;
+  }
+
+  .week-audit-supplier {
+    font-size: 0.75rem;
+  }
+
+  .week-audit-sqe {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .week-grid {
+    grid-template-columns: repeat(7, minmax(120px, 1fr));
+  }
+
+  .week-day-header {
+    padding: 0.75rem 0.375rem;
+  }
+
+  .week-day-date {
+    font-size: 1.25rem;
+  }
+
+  .week-day-content {
+    padding: 0.5rem 0.375rem;
+  }
+
+  .week-audit-card {
+    padding: 0.5rem;
+    gap: 0.25rem;
+  }
+}
+
+/* Scrollbar styling */
+.week-grid::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.week-grid::-webkit-scrollbar-track {
+  background: #f3f2f1;
+}
+
+.week-grid::-webkit-scrollbar-thumb {
+  background: #d2d0ce;
+  border-radius: 4px;
+}
+
+.week-grid::-webkit-scrollbar-thumb:hover {
+  background: #8a8886;
+}

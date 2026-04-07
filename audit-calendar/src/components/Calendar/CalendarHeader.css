@@ -1,0 +1,168 @@
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #edebe9;
+  flex-wrap: wrap;
+}
+
+.header-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-left {
+  flex: 1;
+  min-width: 200px;
+}
+
+.header-center {
+  flex: 0 0 auto;
+  gap: 0.5rem;
+}
+
+.header-right {
+  flex: 0 0 auto;
+}
+
+/* View Switcher */
+.view-switcher {
+  display: flex;
+  gap: 0.25rem;
+  background: #f3f2f1;
+  padding: 0.25rem;
+  border-radius: 4px;
+}
+
+.view-btn {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 3px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #323130;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.view-btn:hover {
+  background: #e1dfdd;
+}
+
+.view-btn.active {
+  background: white;
+  color: #0078d4;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation */
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #323130;
+  margin: 0 1rem;
+  min-width: 180px;
+  text-align: center;
+}
+
+.nav-btn {
+  width: 32px;
+  height: 32px;
+}
+
+.today-btn {
+  margin-left: 0.5rem;
+}
+
+/* Audit count */
+.audit-count {
+  font-size: 0.875rem;
+  color: #605e5c;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  background: #f3f2f1;
+  border-radius: 4px;
+}
+
+/* Export button */
+.export-btn {
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .calendar-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-section {
+    justify-content: center;
+  }
+
+  .header-left {
+    order: 3;
+  }
+
+  .header-center {
+    order: 1;
+  }
+
+  .header-right {
+    order: 2;
+    justify-content: space-between;
+  }
+
+  .view-switcher {
+    width: 100%;
+  }
+
+  .view-btn {
+    flex: 1;
+    padding: 0.625rem 0.5rem;
+  }
+
+  .header-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-title {
+    font-size: 1.125rem;
+    min-width: 140px;
+    margin: 0 0.5rem;
+  }
+
+  .view-btn {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.25rem;
+  }
+
+  .audit-count {
+    font-size: 0.75rem;
+    padding: 0.375rem 0.5rem;
+  }
+
+  .export-btn {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .export-btn svg {
+    width: 14px;
+    height: 14px;
+    margin-right: 0.25rem;
+  }
+
+  .today-btn {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+  }
+}

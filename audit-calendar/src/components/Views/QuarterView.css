@@ -1,0 +1,253 @@
+.quarter-view {
+  height: 100%;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.quarter-grid {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0.5rem;
+}
+
+.quarter-view-3 .quarter-grid {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.quarter-view-6 .quarter-grid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Month cards */
+.quarter-month-card {
+  background: white;
+  border: 1px solid #edebe9;
+  border-radius: 8px;
+  padding: 1.25rem;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+}
+
+.quarter-month-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: #d2d0ce;
+}
+
+/* Header */
+.quarter-month-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #0078d4;
+}
+
+.quarter-month-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #323130;
+  margin: 0;
+}
+
+.quarter-month-count {
+  font-size: 0.875rem;
+  color: #605e5c;
+  font-weight: 500;
+}
+
+/* Status pills */
+.quarter-status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+}
+
+.status-pill.status-completed {
+  background: #107c10;
+}
+
+.status-pill.status-in-progress {
+  background: #0078d4;
+}
+
+.status-pill.status-planned {
+  background: #8a8886;
+}
+
+.status-pill.status-delayed {
+  background: #d13438;
+}
+
+/* Audit list */
+.quarter-audit-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+}
+
+.quarter-empty {
+  text-align: center;
+  color: #8a8886;
+  font-size: 0.875rem;
+  padding: 3rem 1rem;
+}
+
+.quarter-audit-item {
+  padding: 0.875rem;
+  background: #faf9f8;
+  border-left: 4px solid #8a8886;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quarter-audit-item:hover {
+  background: #f3f2f1;
+  transform: translateX(3px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.quarter-audit-item:focus {
+  outline: 2px solid #0078d4;
+  outline-offset: 2px;
+}
+
+.quarter-audit-item.status-completed {
+  border-left-color: #107c10;
+}
+
+.quarter-audit-item.status-in-progress {
+  border-left-color: #0078d4;
+}
+
+.quarter-audit-item.status-planned {
+  border-left-color: #8a8886;
+}
+
+.quarter-audit-item.status-delayed {
+  border-left-color: #d13438;
+}
+
+/* Audit item content */
+.audit-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.audit-item-id {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0078d4;
+}
+
+.audit-item-status {
+  font-size: 0.625rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.audit-item-status.status-completed {
+  background: #dff6dd;
+  color: #107c10;
+}
+
+.audit-item-status.status-in-progress {
+  background: #deecf9;
+  color: #0078d4;
+}
+
+.audit-item-status.status-planned {
+  background: #f3f2f1;
+  color: #605e5c;
+}
+
+.audit-item-status.status-delayed {
+  background: #fde7e9;
+  color: #d13438;
+}
+
+.audit-item-supplier {
+  font-size: 0.875rem;
+  color: #323130;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.audit-item-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #605e5c;
+}
+
+.audit-item-sqe {
+  font-weight: 500;
+}
+
+.audit-item-date {
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .quarter-view-3 .quarter-grid,
+  .quarter-view-6 .quarter-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .quarter-month-card {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .quarter-view {
+    padding: 0.25rem;
+  }
+
+  .quarter-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+    padding: 0.25rem;
+  }
+
+  .quarter-month-card {
+    padding: 1rem;
+    min-height: 300px;
+  }
+
+  .quarter-month-title {
+    font-size: 1.125rem;
+  }
+}
